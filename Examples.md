@@ -18,15 +18,22 @@ Prepare the desktop for a work session with one script:
 local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasma.lua")
 local home = os.getenv("HOME")
 local display = 1
+local wallpaper_options = {
+    display = display,
+    plugin = "org.kde.image",
+}
 
 plasma.sound.set_volume(35)
 plasma.power.set_profile("normal")
 plasma.power.set_brightness(display, 70)
-plasma.keyboard.set_layout("us")
-plasma.desktop.set_wallpaper(home .. "/Pictures/workspace.png")
+plasma.keyboard.set_layout("us", "intl")
+plasma.desktop.set_wallpaper(home .. "/Pictures/workspace.png", wallpaper_options)
 plasma.notification.send({
     title = "Work setup",
     text = "Your desktop is ready",
+    icon = "dialog-information",
+    sound = "message",
+    timeout = 5000,
     type = "success",
 })
 ```
@@ -47,6 +54,9 @@ if battery and battery.present and
     plasma.notification.send({
         title = "Low battery",
         text = "Power saving settings have been applied",
+        icon = "dialog-warning",
+        sound = "message",
+        timeout = 5000,
         type = "warning",
     })
 end
@@ -60,13 +70,17 @@ Use a lighter setup during the day and a quieter one at night:
 local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasma.lua")
 local home = os.getenv("HOME")
 local hour = tonumber(os.date("%H"))
+local wallpaper_options = {
+    display = 1,
+    plugin = "org.kde.image",
+}
 
 if hour >= 7 and hour < 19 then
-    plasma.desktop.set_wallpaper(home .. "/Pictures/day.png")
+    plasma.desktop.set_wallpaper(home .. "/Pictures/day.png", wallpaper_options)
     plasma.power.set_profile("normal")
     plasma.sound.set_volume(40)
 else
-    plasma.desktop.set_wallpaper(home .. "/Pictures/night.png")
+    plasma.desktop.set_wallpaper(home .. "/Pictures/night.png", wallpaper_options)
     plasma.power.set_profile("saving")
     plasma.sound.set_volume(20)
 end
@@ -86,6 +100,10 @@ if layout then
     plasma.notification.send({
         title = "Keyboard layout",
         text = layout.name,
+        icon = "input-keyboard",
+        sound = "message",
+        timeout = 5000,
+        type = "info",
     })
 end
 ```

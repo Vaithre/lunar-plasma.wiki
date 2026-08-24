@@ -48,6 +48,9 @@ The notification type selects the default icon and urgency. A custom `icon` over
 plasma.notification.send({
     title = "Download complete",
     text = "Your files are ready",
+    icon = "dialog-information",
+    sound = "message",
+    timeout = 5000,
     type = "success",
 })
 ```

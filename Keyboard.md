@@ -101,9 +101,10 @@ When `layout` is a table, its `id` and `variant` fields are used. If `id` is mis
 #### Example
 
 ```lua
-local layout = "latam"
+local layout = "us"
+local variant = "intl"
 
-if plasma.keyboard.set_layout(layout) then
+if plasma.keyboard.set_layout(layout, variant) then
     print("Keyboard layout changed")
 end
 ```

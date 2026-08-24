@@ -11,36 +11,6 @@ The examples on this page assume that Lunar Plasma has already been loaded:
 local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasma.lua")
 ```
 
-## Battery status table
-
-Battery functions use the aggregate system battery reported by UPower. Peripheral batteries, such as those in Bluetooth headphones or input devices, are not included.
-
-`plasma.power.get_battery_status()` returns a table with the following structure when a system battery is present:
-
-```lua
-{
-    present = true,
-    percentage = 73.4,
-    state = "discharging",
-    source = "battery",
-    time_remaining = 7200,
-    warning_level = "none",
-}
-```
-
-| Field | Type | Description |
-|---|---|---|
-| `present` | boolean | Whether UPower reports an aggregate system battery. |
-| `percentage` | number or nil | Current charge from `0` to `100`, or `nil` when no battery is present. |
-| `state` | string | Current battery state. |
-| `source` | string | Active power source: `"battery"`, `"ac"`, or `"unknown"`. |
-| `time_remaining` | integer or nil | Relevant charge or discharge estimate in seconds, or `nil` when unavailable. |
-| `warning_level` | string | Current UPower warning level. |
-
-Possible `state` values are `"unknown"`, `"charging"`, `"discharging"`, `"empty"`, `"fully-charged"`, `"pending-charge"`, and `"pending-discharge"`.
-
-Possible `warning_level` values are `"unknown"`, `"none"`, `"discharging"`, `"low"`, `"critical"`, and `"action"`.
-
 ## Available functions
 
 - [Set the active power profile](#plasmapowerset_profileprofile), `plasma.power.set_profile(profile)`
@@ -111,7 +81,35 @@ end
 
 ### `plasma.power.get_battery_status()`
 
-Returns the complete aggregate battery and power-source state. The absence of a system battery is represented by `present = false` and is not considered an error. This function takes no parameters.
+Returns the complete aggregate battery and power-source state reported by UPower. Peripheral batteries, such as those in Bluetooth headphones or input devices, are not included. The absence of a system battery is represented by `present = false` and is not considered an error. This function takes no parameters.
+
+#### Returned table
+
+When a system battery is present, the returned table has the following structure:
+
+```lua
+{
+    present = true,
+    percentage = 73.4,
+    state = "discharging",
+    source = "battery",
+    time_remaining = 7200,
+    warning_level = "none",
+}
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `present` | boolean | Whether UPower reports an aggregate system battery. |
+| `percentage` | number or nil | Current charge from `0` to `100`, or `nil` when no battery is present. |
+| `state` | string | Current battery state. |
+| `source` | string | Active power source: `"battery"`, `"ac"`, or `"unknown"`. |
+| `time_remaining` | integer or nil | Relevant charge or discharge estimate in seconds, or `nil` when unavailable. |
+| `warning_level` | string | Current UPower warning level. |
+
+Possible `state` values are `"unknown"`, `"charging"`, `"discharging"`, `"empty"`, `"fully-charged"`, `"pending-charge"`, and `"pending-discharge"`.
+
+Possible `warning_level` values are `"unknown"`, `"none"`, `"discharging"`, `"low"`, `"critical"`, and `"action"`.
 
 #### Returns
 

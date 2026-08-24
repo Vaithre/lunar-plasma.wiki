@@ -292,9 +292,12 @@ Passing a connector name or display number directly is shorthand for `{ display 
 
 ```lua
 local wallpaper = "/home/user/Pictures/wallpaper.png"
-local display = "DVI-D-1"
+local options = {
+    display = "DVI-D-1",
+    plugin = "org.kde.image",
+}
 
-if plasma.desktop.set_wallpaper(wallpaper, display) then
+if plasma.desktop.set_wallpaper(wallpaper, options) then
     print("Wallpaper changed")
 end
 ```

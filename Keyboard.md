@@ -8,9 +8,21 @@ The examples on this page assume that Lunar Plasma has already been loaded:
 local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasma.lua")
 ```
 
-## Layout table
+## Available functions
 
-Functions that return a keyboard layout use the following structure:
+- [List configured keyboard layouts](#plasmakeyboardlist_layouts), `plasma.keyboard.list_layouts()`
+- [Get the active keyboard layout](#plasmakeyboardget_active_layout), `plasma.keyboard.get_active_layout()`
+- [Select a keyboard layout](#plasmakeyboardset_layoutlayout-variant), `plasma.keyboard.set_layout(layout, variant)`
+- [Select the next layout](#plasmakeyboardselect_next_layout), `plasma.keyboard.select_next_layout()`
+- [Select the previous layout](#plasmakeyboardselect_previous_layout), `plasma.keyboard.select_previous_layout()`
+
+### `plasma.keyboard.list_layouts()`
+
+Returns every keyboard layout configured in the current Plasma session. The array follows the same order shown by the desktop layout switcher. This function takes no parameters.
+
+#### Returned layout table
+
+Each array entry has the following structure:
 
 ```lua
 {
@@ -27,18 +39,6 @@ Functions that return a keyboard layout use the following structure:
 | `id` | string | XKB layout identifier. |
 | `variant` | string | XKB variant identifier. An empty string means that no variant is configured. |
 | `name` | string | Human-readable layout name. |
-
-## Available functions
-
-- [List configured keyboard layouts](#plasmakeyboardlist_layouts), `plasma.keyboard.list_layouts()`
-- [Get the active keyboard layout](#plasmakeyboardget_active_layout), `plasma.keyboard.get_active_layout()`
-- [Select a keyboard layout](#plasmakeyboardset_layoutlayout-variant), `plasma.keyboard.set_layout(layout, variant)`
-- [Select the next layout](#plasmakeyboardselect_next_layout), `plasma.keyboard.select_next_layout()`
-- [Select the previous layout](#plasmakeyboardselect_previous_layout), `plasma.keyboard.select_previous_layout()`
-
-### `plasma.keyboard.list_layouts()`
-
-Returns every keyboard layout configured in the current Plasma session. The array follows the same order shown by the desktop layout switcher. This function takes no parameters.
 
 #### Returns
 

@@ -8,9 +8,23 @@ The examples on this page assume that Lunar Plasma has already been loaded:
 local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasma.lua")
 ```
 
-## Display table
+## Available functions
 
-Functions that return display information use the following structure:
+- [List displays](#plasmadesktoplist_displays), `plasma.desktop.list_displays()`
+- [Get a display by connector name](#plasmadesktopget_displayname), `plasma.desktop.get_display(name)`
+- [Get the primary display](#plasmadesktopget_primary_display), `plasma.desktop.get_primary_display()`
+- [List modes supported by a display](#plasmadesktoplist_display_modesdisplay), `plasma.desktop.list_display_modes(display)`
+- [List wallpapers](#plasmadesktoplist_wallpapers), `plasma.desktop.list_wallpapers()`
+- [Get the wallpaper for one display](#plasmadesktopget_wallpaperdisplay), `plasma.desktop.get_wallpaper(display)`
+- [Set a wallpaper](#plasmadesktopset_wallpaperpath-options), `plasma.desktop.set_wallpaper(path, options)`
+
+### `plasma.desktop.list_displays()`
+
+Returns every display reported by KScreen, including connected displays that are currently disabled. This function takes no parameters.
+
+#### Returned display table
+
+Each array entry has the following structure:
 
 ```lua
 {
@@ -60,64 +74,6 @@ Functions that return display information use the following structure:
 Possible `rotation` values are `"normal"`, `"left"`, `"inverted"`, `"right"`, `"flipped"`, `"flipped90"`, `"flipped180"`, and `"flipped270"`.
 
 A connected display may be disabled. `connected` describes the physical connection, while `enabled` describes whether Plasma currently uses the output.
-
-## Display mode table
-
-`plasma.desktop.list_display_modes()` returns mode tables with the following structure:
-
-```lua
-{
-    id = "2",
-    width = 1920,
-    height = 1080,
-    refresh_rate = 144,
-    preferred = false,
-    current = true,
-}
-```
-
-| Field | Type | Description |
-|---|---|---|
-| `id` | string | KScreen mode identifier. |
-| `width` | integer | Horizontal resolution in pixels. |
-| `height` | integer | Vertical resolution in pixels. |
-| `refresh_rate` | number | Refresh rate in hertz. |
-| `preferred` | boolean | Whether the display reports this as a preferred mode. |
-| `current` | boolean | Whether this mode is currently active. |
-
-## Wallpaper table
-
-Functions that return wallpaper information use the following structure:
-
-```lua
-{
-    display = 1,
-    plugin = "org.kde.image",
-    uri = "file:///home/user/Pictures/wallpaper.png",
-    path = "/home/user/Pictures/wallpaper.png",
-}
-```
-
-| Field | Type | Description |
-|---|---|---|
-| `display` | integer | One-based Plasma screen number. |
-| `plugin` | string | Plasma wallpaper plugin currently in use. |
-| `uri` | string or nil | Complete wallpaper URI reported by Plasma, or `nil` when Plasma uses its default without an explicit image. |
-| `path` | string or nil | Wallpaper URI with the `file://` prefix removed, or `nil` when no explicit image is configured. |
-
-## Available functions
-
-- [List displays](#plasmadesktoplist_displays), `plasma.desktop.list_displays()`
-- [Get a display by connector name](#plasmadesktopget_displayname), `plasma.desktop.get_display(name)`
-- [Get the primary display](#plasmadesktopget_primary_display), `plasma.desktop.get_primary_display()`
-- [List modes supported by a display](#plasmadesktoplist_display_modesdisplay), `plasma.desktop.list_display_modes(display)`
-- [List wallpapers](#plasmadesktoplist_wallpapers), `plasma.desktop.list_wallpapers()`
-- [Get the wallpaper for one display](#plasmadesktopget_wallpaperdisplay), `plasma.desktop.get_wallpaper(display)`
-- [Set a wallpaper](#plasmadesktopset_wallpaperpath-options), `plasma.desktop.set_wallpaper(path, options)`
-
-### `plasma.desktop.list_displays()`
-
-Returns every display reported by KScreen, including connected displays that are currently disabled. This function takes no parameters.
 
 #### Returns
 
@@ -194,6 +150,30 @@ Returns every mode supported by a display table returned by this module.
 |---|---|---|---|
 | `display` | table | A display table with a non-empty `name` field | Display whose modes will be returned. |
 
+#### Returned display mode table
+
+Each array entry has the following structure:
+
+```lua
+{
+    id = "2",
+    width = 1920,
+    height = 1080,
+    refresh_rate = 144,
+    preferred = false,
+    current = true,
+}
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | KScreen mode identifier. |
+| `width` | integer | Horizontal resolution in pixels. |
+| `height` | integer | Vertical resolution in pixels. |
+| `refresh_rate` | number | Refresh rate in hertz. |
+| `preferred` | boolean | Whether the display reports this as a preferred mode. |
+| `current` | boolean | Whether this mode is currently active. |
+
 #### Returns
 
 | Outcome | Return values | Description |
@@ -215,6 +195,26 @@ end
 ### `plasma.desktop.list_wallpapers()`
 
 Returns the current wallpaper configuration for every display managed by Plasma. Entries are ordered by one-based Plasma screen number. This function takes no parameters.
+
+#### Returned wallpaper table
+
+Each array entry has the following structure:
+
+```lua
+{
+    display = 1,
+    plugin = "org.kde.image",
+    uri = "file:///home/user/Pictures/wallpaper.png",
+    path = "/home/user/Pictures/wallpaper.png",
+}
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `display` | integer | One-based Plasma screen number. |
+| `plugin` | string | Plasma wallpaper plugin currently in use. |
+| `uri` | string or nil | Complete wallpaper URI reported by Plasma, or `nil` when Plasma uses its default without an explicit image. |
+| `path` | string or nil | Wallpaper URI with the `file://` prefix removed, or `nil` when no explicit image is configured. |
 
 #### Returns
 

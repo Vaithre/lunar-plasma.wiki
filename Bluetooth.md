@@ -8,9 +8,25 @@ The examples on this page assume that Lunar Plasma has already been loaded:
 local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasma.lua")
 ```
 
-## Adapter status table
+## Available functions
 
-`plasma.bluetooth.get_status()` returns a table with the following structure:
+- [Get the default adapter status](#plasmabluetoothget_status), `plasma.bluetooth.get_status()`
+- [Check whether Bluetooth is enabled](#plasmabluetoothis_enabled), `plasma.bluetooth.is_enabled()`
+- [Enable Bluetooth](#plasmabluetoothenable), `plasma.bluetooth.enable()`
+- [Disable Bluetooth](#plasmabluetoothdisable), `plasma.bluetooth.disable()`
+- [Toggle the Bluetooth state](#plasmabluetoothtoggle), `plasma.bluetooth.toggle()`
+- [List known Bluetooth devices](#plasmabluetoothlist_known_devices), `plasma.bluetooth.list_known_devices()`
+- [List connected Bluetooth devices](#plasmabluetoothlist_connected_devices), `plasma.bluetooth.list_connected_devices()`
+- [Get a Bluetooth device](#plasmabluetoothget_devicedevice), `plasma.bluetooth.get_device(device)`
+- [Check whether a device is connected](#plasmabluetoothis_connecteddevice), `plasma.bluetooth.is_connected(device)`
+
+### `plasma.bluetooth.get_status()`
+
+Returns the state of the default Bluetooth adapter. This function takes no parameters.
+
+#### Returned adapter status table
+
+The returned table has the following structure:
 
 ```lua
 {
@@ -29,46 +45,6 @@ local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasm
 | `discovering` | boolean | Whether the adapter is scanning for devices. |
 | `address` | string | Bluetooth address of the default adapter. |
 | `name` | string | Human-readable adapter name. |
-
-## Device table
-
-Functions that return a Bluetooth device use the following structure:
-
-```lua
-{
-    address = "11:22:33:44:55:66",
-    name = "Lunar Headphones",
-    paired = true,
-    trusted = true,
-    connected = true,
-    blocked = false,
-}
-```
-
-| Field | Type | Description |
-|---|---|---|
-| `address` | string | Bluetooth device address. |
-| `name` | string | Human-readable device name. |
-| `paired` | boolean | Whether the device is paired. |
-| `trusted` | boolean | Whether BlueZ considers the device trusted. |
-| `connected` | boolean | Whether the device is currently connected. |
-| `blocked` | boolean | Whether the device is blocked. |
-
-## Available functions
-
-- [Get the default adapter status](#plasmabluetoothget_status), `plasma.bluetooth.get_status()`
-- [Check whether Bluetooth is enabled](#plasmabluetoothis_enabled), `plasma.bluetooth.is_enabled()`
-- [Enable Bluetooth](#plasmabluetoothenable), `plasma.bluetooth.enable()`
-- [Disable Bluetooth](#plasmabluetoothdisable), `plasma.bluetooth.disable()`
-- [Toggle the Bluetooth state](#plasmabluetoothtoggle), `plasma.bluetooth.toggle()`
-- [List known Bluetooth devices](#plasmabluetoothlist_known_devices), `plasma.bluetooth.list_known_devices()`
-- [List connected Bluetooth devices](#plasmabluetoothlist_connected_devices), `plasma.bluetooth.list_connected_devices()`
-- [Get a Bluetooth device](#plasmabluetoothget_devicedevice), `plasma.bluetooth.get_device(device)`
-- [Check whether a device is connected](#plasmabluetoothis_connecteddevice), `plasma.bluetooth.is_connected(device)`
-
-### `plasma.bluetooth.get_status()`
-
-Returns the state of the default Bluetooth adapter. This function takes no parameters.
 
 #### Returns
 
@@ -168,6 +144,30 @@ end
 ### `plasma.bluetooth.list_known_devices()`
 
 Returns every device known by the default Bluetooth adapter. An adapter with no known devices returns an empty array. This function takes no parameters.
+
+#### Returned device table
+
+Each array entry has the following structure:
+
+```lua
+{
+    address = "11:22:33:44:55:66",
+    name = "Lunar Headphones",
+    paired = true,
+    trusted = true,
+    connected = true,
+    blocked = false,
+}
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `address` | string | Bluetooth device address. |
+| `name` | string | Human-readable device name. |
+| `paired` | boolean | Whether the device is paired. |
+| `trusted` | boolean | Whether BlueZ considers the device trusted. |
+| `connected` | boolean | Whether the device is currently connected. |
+| `blocked` | boolean | Whether the device is blocked. |
 
 #### Returns
 

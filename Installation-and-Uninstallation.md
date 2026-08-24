@@ -104,7 +104,7 @@ The installer asks for confirmation before creating or replacing the installatio
 | Mode | Installed content |
 |---|---|
 | Quick installation | Runtime files required to use Lunar Plasma. This is the recommended mode. |
-| Custom installation | Runtime files plus any selected documentation, tests, and examples. |
+| Custom installation | Runtime files plus any selected tests and examples. |
 
 The runtime is installed in:
 

@@ -2,8 +2,6 @@
 
 Lunar Plasma is a Lua library for inspecting and controlling a KDE Plasma desktop. It provides one interface for sound, notifications, power management, keyboard layouts, displays, wallpapers, Wi-Fi, and Bluetooth.
 
-The library is designed for scripts that inspect desktop state, change settings, and react to events without implementing each D-Bus or command-line integration separately.
-
 > [!IMPORTANT]
 > Lunar Plasma is early-development software. The public API may change between releases.
 

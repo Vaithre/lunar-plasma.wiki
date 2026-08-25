@@ -129,8 +129,7 @@ cd ~/.local/opt/lunar-plasma
 lua tests/test_all.lua
 ```
 
-> [!CAUTION]
-> `lua tests/test_all.lua --test-on-system` tests real desktop integrations and may temporarily change volume, mute state, keyboard layout, brightness, and wallpaper. Use it only when those system changes are acceptable.
+See [Tests](Tests) for contribution checks, real-system verification, and the available system-test flags.
 
 ## Update or reinstall
 

@@ -4,11 +4,11 @@ Lunar Plasma is installed for the current user in `~/.local/opt/lunar-plasma`. A
 
 ## Requirements
 
-A standard KDE Plasma installation already includes many of the services used by Lunar Plasma. Lua and Bash run the library, while individual API modules use system services and command-line tools when needed.
+A standard KDE Plasma installation already includes many of the services used by Lunar Plasma. Lua, Bash, and GNU coreutils run the library, while individual API modules use system services and command-line tools when needed.
 
 | Feature | Main dependency |
 |---|---|
-| Lua API | Lua 5.4 and Bash |
+| Lua API | Lua 5.4, Bash, and GNU coreutils |
 | Sound | `pactl` |
 | Notifications | `notify-send` |
 | Plasma D-Bus integration | A compatible `qdbus` command, `busctl`, or `gdbus` depending on the operation |
@@ -19,7 +19,7 @@ A standard KDE Plasma installation already includes many of the services used by
 | Bluetooth | BlueZ and `bluetoothctl` |
 | Battery information | UPower |
 
-Only install the dependencies required by the features you intend to use. For example, BlueZ is not required when a script does not use the Bluetooth API.
+Only install the dependencies required by the features you intend to use. For example, **BlueZ is not required if you don't have bluetooth in your system**.
 
 ### Arch Linux and Arch-based distributions
 
@@ -112,8 +112,6 @@ The runtime is installed in:
 ~/.local/opt/lunar-plasma
 ```
 
-If the directory already contains an installation, the installer warns that its contents will be replaced. It prepares and verifies the new installation before removing the previous backup.
-
 ## Verify the installation
 
 Load the installed library and print its version:
@@ -133,7 +131,7 @@ See [Tests](Tests) for contribution checks, real-system verification, and the av
 
 ## Update or reinstall
 
-Obtain the desired version and run its `install.sh` script again. The installer asks before replacing the existing installation and restores the previous installation if verification of the replacement fails.
+Obtain the desired version and run its `install.sh` script again.
 
 ## Uninstall
 
@@ -150,7 +148,7 @@ The uninstaller asks for confirmation and removes the complete directory:
 ~/.local/opt/lunar-plasma
 ```
 
-Files stored manually inside that directory are removed with the installation. The uninstaller refuses to remove the path when it is a symbolic link or does not match the expected installation location.
+Files stored manually inside that directory are removed with the installation.
 
 ## Tested distributions
 

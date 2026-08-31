@@ -11,6 +11,7 @@
 - [[Power Management]]
 - [[Keyboard]]
 - [[Desktop]]
+- [[Display]]
 - [[Wi-Fi]]
 - [[Bluetooth]]
 

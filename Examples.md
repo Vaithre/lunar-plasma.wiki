@@ -130,7 +130,7 @@ if devices then
     end
 end
 
-local displays = plasma.desktop.list_displays()
+local displays = plasma.display.list_displays()
 
 if displays then
     for _, display in ipairs(displays) do

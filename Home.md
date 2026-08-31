@@ -18,7 +18,8 @@ Lunar Plasma is a Lua library for inspecting and controlling a KDE Plasma deskto
 - [Notifications](Notifications), send desktop notifications.
 - [Power Management](Power-Management), inspect battery state, select power profiles, perform system power actions, and control display brightness.
 - [Keyboard](Keyboard), inspect and select configured keyboard layouts.
-- [Desktop](Desktop), inspect displays and control wallpapers.
+- [Desktop](Desktop), control desktop related things.
+- [Display](Display), inspect displays and their available modes.
 - [Wi-Fi](Wi-Fi), inspect and control the Wi-Fi radio and active connection.
 - [Bluetooth](Bluetooth), inspect and control the default adapter and inspect known devices.
 

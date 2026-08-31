@@ -35,7 +35,8 @@ print(plasma.version)
 | [`plasma.notification`](Notifications) | Send desktop notifications. |
 | [`plasma.power`](Power-Management) | Inspect battery and power-source state, control profiles and system power actions, and adjust display brightness. |
 | [`plasma.keyboard`](Keyboard) | Read and change keyboard layouts. |
-| [`plasma.desktop`](Desktop) | Inspect displays and control wallpapers. |
+| [`plasma.desktop`](Desktop) | Control desktop related things. |
+| [`plasma.display`](Display) | Inspect displays and their available modes. |
 | [`plasma.wifi`](Wi-Fi) | Inspect and control Wi-Fi state. |
 | [`plasma.bluetooth`](Bluetooth) | Inspect the Bluetooth adapter and devices, and control the adapter state. |
 

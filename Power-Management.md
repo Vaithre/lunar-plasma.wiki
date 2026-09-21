@@ -372,13 +372,15 @@ end
 
 ### `plasma.power.set_brightness(display, value)`
 
-Sets the brightness of one display to an absolute percentage. Display numbers are one-based, so `1` refers to the first display reported by Plasma.
+Sets the brightness of one display to an absolute percentage. Display numbers are one-based, so `1` refers to the first display reported by ScreenBrightness, which may differ from the KScreen display order.
+
+Connector names and KScreen UUIDs are not mapped to brightness devices by position. Use a ScreenBrightness selector; unmatched or ambiguous selectors return an error.
 
 #### Parameters
 
 | Parameter | Type | Accepted values | Description |
 |---|---|---|---|
-| `display` | string or integer | A non-empty display name, ID, label, or positive one-based monitor number | Display whose brightness will be changed. Examples include `1`, `"monitor 1"`, `"screen 2"`, and `"HDMI-A-1"`. |
+| `display` | string or integer | A ScreenBrightness ID, object path, unique label, or positive one-based monitor number | Display whose brightness will be changed. Examples include `1`, `"monitor 1"`, `"screen 2"`, and `"display0"`. |
 | `value` | integer | `0` to `100` | Absolute brightness percentage. |
 
 #### Returns
@@ -391,7 +393,7 @@ Sets the brightness of one display to an absolute percentage. Display numbers ar
 #### Example
 
 ```lua
-local display = "HDMI-A-1"
+local display = 1
 local brightness = 75
 
 if plasma.power.set_brightness(display, brightness) then
@@ -401,13 +403,15 @@ end
 
 ### `plasma.power.get_brightness(display)`
 
-Returns the current brightness of one display as a normalized percentage. Display numbers are one-based, so `1` refers to the first display reported by Plasma.
+Returns the current brightness of one display as a normalized percentage. Display numbers are one-based, so `1` refers to the first display reported by ScreenBrightness, which may differ from the KScreen display order.
+
+Connector names and KScreen UUIDs are not mapped to brightness devices by position. Use a ScreenBrightness selector; unmatched or ambiguous selectors return an error.
 
 #### Parameters
 
 | Parameter | Type | Accepted values | Description |
 |---|---|---|---|
-| `display` | string or integer | A non-empty display name, ID, label, or positive one-based monitor number | Display whose brightness will be read. |
+| `display` | string or integer | A ScreenBrightness ID, object path, unique label, or positive one-based monitor number | Display whose brightness will be read. |
 
 #### Returns
 
@@ -419,7 +423,7 @@ Returns the current brightness of one display as a normalized percentage. Displa
 #### Example
 
 ```lua
-local display = "HDMI-A-1"
+local display = 1
 local brightness = plasma.power.get_brightness(display)
 
 if brightness then

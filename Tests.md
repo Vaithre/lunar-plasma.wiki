@@ -1,6 +1,6 @@
 # Tests
 
-The test suite can be used both to check that Lunar Plasma works on the current system and to verify that a contribution has not broken existing behavior. Run commands from the project root, or from the installation directory when tests were included through the custom installer.
+The test suite can be used both to check that Lunar Plasma works on the current system and to verify that a contribution has not broken existing behavior.
 
 ## Deterministic tests
 

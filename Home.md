@@ -31,4 +31,4 @@ Lunar Plasma is a Lua library for inspecting and controlling a KDE Plasma deskto
 - [Roadmap](https://github.com/Vaithre/lunar-plasma/blob/main/ROADMAP.md)
 - [Issue tracker](https://github.com/Vaithre/lunar-plasma/issues)
 
-Lunar Plasma is licensed under the [GNU Lesser General Public License v3.0](https://github.com/Vaithre/lunar-plasma/blob/main/LICENSE.md).
+Lunar Plasma is licensed under the [GNU Lesser General Public License v3.0](https://github.com/Vaithre/lunar-plasma/blob/main/LICENSE).

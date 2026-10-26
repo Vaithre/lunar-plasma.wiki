@@ -1,6 +1,6 @@
 # Installation and Uninstallation
 
-Lunar Plasma is installed for the current user in `~/.local/opt/lunar-plasma`. Administrator privileges are not required by the installer.
+Lunar Plasma is installed for the current user in `~/.local/opt/lunar-plasma`
 
 ## Requirements
 
@@ -39,77 +39,15 @@ sudo dnf install lua bash pulseaudio-utils libnotify qt6-qttools libkscreen xorg
 sudo apt install lua5.4 bash pulseaudio-utils libnotify-bin qdbus-qt6 libkscreen-bin x11-xkb-utils power-profiles-daemon network-manager bluez upower
 ```
 
-### NixOS
+## Install
 
-Add the required packages and services to the system configuration:
-
-```nix
-environment.systemPackages = with pkgs; [
-  lua54
-  pulseaudio
-  libnotify
-  kdePackages.qttools
-  kdePackages.libkscreen
-  xorg.setxkbmap
-  networkmanager
-  bluez
-  upower
-];
-
-services.power-profiles-daemon.enable = true;
-```
-
-## Obtain Lunar Plasma
-
-Use the release branch or a release archive for a tested release. Use the main branch only when you want the latest development changes.
-
-### Release branch
+Clone the `release` branch for the current tested version and run the installer from the project directory:
 
 ```bash
 git clone --branch release https://github.com/Vaithre/lunar-plasma.git
 cd lunar-plasma
-```
-
-### Release archive
-
-Download an archive from the [GitHub releases page](https://github.com/Vaithre/lunar-plasma/releases), then extract it:
-
-```bash
-tar -xzf "lunar-plasma-[VERSION].tar.gz"
-cd "lunar-plasma-[VERSION]"
-```
-
-Replace `[VERSION]` with the downloaded release version.
-
-### Main branch
-
-```bash
-git clone https://github.com/Vaithre/lunar-plasma.git
-cd lunar-plasma
-```
-
-## Install
-
-Run the installer from the project directory:
-
-```bash
 chmod +x install.sh
 ./install.sh
-```
-
-The installer asks for confirmation before creating or replacing the installation directory.
-
-### Installation modes
-
-| Mode | Installed content |
-|---|---|
-| Quick installation | Runtime files required to use Lunar Plasma. This is the recommended mode. |
-| Custom installation | Runtime files plus any selected tests and examples. |
-
-The runtime is installed in:
-
-```text
-~/.local/opt/lunar-plasma
 ```
 
 ## Verify the installation
@@ -120,10 +58,9 @@ Load the installed library and print its version:
 lua -e 'local plasma = dofile(os.getenv("HOME") .. "/.local/opt/lunar-plasma/lunar-plasma.lua"); print(plasma.version)'
 ```
 
-If the custom installation includes tests, the deterministic test suite can be run from the installation directory:
+Run the deterministic test suite from the source:
 
 ```bash
-cd ~/.local/opt/lunar-plasma
 lua tests/test_all.lua
 ```
 
@@ -131,11 +68,16 @@ See [Tests](Tests) for contribution checks, real-system verification, and the av
 
 ## Update or reinstall
 
-Obtain the desired version and run its `install.sh` script again.
+From the release checkout, pull the latest version and run the installer again:
+
+```bash
+git pull --ff-only
+./install.sh
+```
 
 ## Uninstall
 
-Run the uninstaller from a Lunar Plasma source or release directory:
+Run the uninstaller from the release checkout:
 
 ```bash
 chmod +x uninstall.sh
@@ -148,7 +90,8 @@ The uninstaller asks for confirmation and removes the complete directory:
 ~/.local/opt/lunar-plasma
 ```
 
-Files stored manually inside that directory are removed with the installation.
+> [!WARNING]
+> Files stored manually inside that directory are removed with the installation.
 
 ## Tested distributions
 
